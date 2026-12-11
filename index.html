@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Cèdre — Restaurant & Lounge Libanais · Kinshasa</title>
+<meta name="description" content="Le Cèdre, restaurant & lounge libanais à Ngaliema, Kinshasa. Mezzés, grillades, chawarma et cocktails signature. Terrasse ouverte jusqu'à 2h. Réservation : +243 900 222 218.">
+<meta property="og:title" content="Le Cèdre — Restaurant & Lounge Libanais · Kinshasa">
+<meta property="og:description" content="Un voyage de saveurs libanaises, où chaque plat raconte une histoire. Cercle Libano-Congolais, Avenue des Écuries, Ngaliema.">
+<meta property="og:image" content="images/table.jpg">
+<meta property="og:type" content="restaurant">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🌲</text></svg>">
+<style>
+:root{
+  --vert:#1c3a2a; --vert-2:#14281D; --or:#C5A059; --or-clair:#e0c48c;
+  --creme:#F7F5F0; --creme-2:#efe9db; --encre:#243029; --gris:#6b6b63;
+  --olive:#4f5a3d;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',-apple-system,Segoe UI,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--encre);background:var(--creme);line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--or);color:#fff}
+
+/* ---------- éléments communs ---------- */
+.enveloppe{width:min(1200px,88%);margin-inline:auto}
+.surtitre{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--or);font-weight:400}
+.titre{text-align:center;margin-bottom:4.2rem}
+.titre h2{font-size:clamp(2.1rem,4.6vw,3.3rem);color:var(--vert);margin:.5rem 0 0}
+.titre .filet{display:flex;align-items:center;justify-content:center;margin-top:1.4rem}
+.titre .filet i{display:block;width:64px;height:1px;background:var(--or)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 2rem;font-family:var(--sans);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--or);color:var(--or);background:none;cursor:pointer;transition:.35s}
+.btn:hover{background:var(--or);color:#fff;border-color:var(--or)}
+.btn-or{background:var(--or);color:#fff}
+.btn-or:hover{background:transparent;color:var(--or)}
+.btn-sombre{color:var(--vert);border-color:var(--vert)}
+.btn-sombre:hover{background:var(--vert);color:var(--creme)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:120;background:rgba(248,243,233,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(193,154,84,.28)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
+.marque{display:flex;align-items:center;gap:.65rem;color:var(--vert);white-space:nowrap}
+.marque svg{width:30px;height:30px;stroke:var(--or);fill:none;stroke-width:1.2}
+.marque b{font-family:var(--serif);font-size:1.45rem;letter-spacing:.16em;font-weight:500;text-transform:uppercase;line-height:1}
+.marque small{display:block;font-size:.55rem;letter-spacing:.34em;color:var(--or);text-transform:uppercase;margin-top:.25rem}
+.menu{display:flex;align-items:center;gap:2rem;list-style:none}
+.menu a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--vert);position:relative;padding:.4rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--or);transition:.35s}
+.menu a:hover::after{width:100%}
+.menu .tel{border:1px solid var(--or);color:var(--or);padding:.55rem 1.1rem;letter-spacing:.12em;white-space:nowrap}
+.menu .tel::after{display:none}
+.menu .tel:hover{background:var(--or);color:#fff}
+.burger{display:none;background:none;border:0;width:34px;height:26px;position:relative;cursor:pointer;z-index:130}
+.burger span{position:absolute;left:0;width:100%;height:1.5px;background:var(--vert);transition:.35s}
+.burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:20px}
+.burger.ouvert span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger.ouvert span:nth-child(2){opacity:0}
+.burger.ouvert span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;min-height:100svh;padding-top:78px;background:var(--creme);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 50% 0 0;background:
+  radial-gradient(circle at 18% 22%,rgba(193,154,84,.10),transparent 42%),
+  radial-gradient(circle at 82% 78%,rgba(28,58,42,.07),transparent 45%);pointer-events:none}
+.hero-txt{position:relative;display:flex;flex-direction:column;justify-content:center;padding:5rem 6% 5rem 12%;z-index:2}
+.hero-txt .surtitre{display:flex;align-items:center;gap:.9rem}
+.hero-txt .surtitre::before{content:"";width:38px;height:1px;background:var(--or)}
+.hero-txt h1{font-size:clamp(3.4rem,7.4vw,6rem);color:var(--vert);letter-spacing:.04em;margin:1.1rem 0 .2rem;line-height:.98}
+.hero-txt .arabe{font-size:1.6rem;color:var(--or);letter-spacing:.08em;margin-bottom:1.4rem;font-family:var(--serif)}
+.hero-txt .accroche{font-family:var(--serif);font-size:clamp(1.2rem,2.1vw,1.55rem);font-style:italic;color:#4a5647;max-width:30ch;line-height:1.5}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:2.4rem 0 2.8rem}
+.hero-infos{display:flex;flex-wrap:wrap;gap:1.6rem;border-top:1px solid rgba(193,154,84,.35);padding-top:1.6rem}
+.hero-infos div{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gris)}
+.hero-infos b{display:block;font-family:var(--serif);font-size:1.15rem;letter-spacing:.02em;text-transform:none;color:var(--vert);font-weight:500}
+.hero-visuel{position:relative;overflow:hidden;background:var(--vert)}
+.hero-visuel img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.hero-visuel::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(18,39,28,.35),transparent 45%,rgba(18,39,28,.25))}
+.hero-visuel{clip-path:inset(0)}
+.hero-visuel .arch{position:absolute;inset:0;border-radius:0;overflow:hidden}
+.hero-visuel .arch::after{content:"";position:absolute;inset:16px;border:1px solid rgba(224,196,140,.55);border-radius:240px 240px 3px 3px;pointer-events:none}
+.hero-badge{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:4;text-align:center;color:var(--creme);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+
+/* ---------- bandeau ---------- */
+.bandeau{background:var(--vert);color:var(--creme);border-block:1px solid rgba(193,154,84,.3);overflow:hidden}
+.bandeau-in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4rem 2.4rem;padding:1.1rem 0;font-family:var(--serif);font-size:1.05rem;letter-spacing:.12em;color:var(--or-clair)}
+
+/* ---------- histoire ---------- */
+.histoire{padding:7rem 0;position:relative;overflow:hidden}
+.histoire::before{content:"";position:absolute;right:-140px;top:60px;width:420px;height:420px;border:1px solid rgba(193,154,84,.22);border-radius:50%}
+.histoire-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:5rem;align-items:center}
+.histoire-img{position:relative;z-index:0}
+.histoire-img img{width:100%;height:560px;object-fit:cover;border-radius:2px;position:relative;z-index:1}
+.histoire-img::before{content:"";position:absolute;inset:0;border:1px solid var(--or);transform:translate(18px,18px);border-radius:2px;z-index:0}
+.histoire-img .sceau{position:absolute;right:-26px;bottom:34px;width:112px;height:112px;border-radius:50%;background:var(--vert);color:var(--or-clair);display:grid;place-content:center;text-align:center;font-family:var(--serif);font-size:.78rem;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;border:1px solid var(--or);z-index:2}
+.histoire-img .sceau b{display:block;font-size:1.5rem;color:#fff;letter-spacing:.02em}
+.histoire-txt h2{font-size:clamp(2rem,3.6vw,2.9rem);color:var(--vert);margin:.7rem 0 1.4rem}
+.histoire-txt p{color:#586055;margin-bottom:1.1rem;max-width:52ch}
+.histoire-txt p em{font-family:var(--serif);font-style:italic;color:var(--vert);font-size:1.08rem}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem;border-top:1px solid rgba(193,154,84,.35);padding-top:1.8rem}
+.chiffres b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--or);line-height:1.1}
+.chiffres small{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+
+/* ---------- carte ---------- */
+.carte-sec{background:var(--vert);color:var(--creme);padding:7rem 0;position:relative}
+.carte-sec::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(224,196,140,.09) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.carte-sec .enveloppe{position:relative;z-index:2}
+.carte-sec .titre h2{color:var(--creme)}
+.carte-sec .titre .filet i{background:var(--or)}
+.onglets{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-bottom:3.2rem}
+.onglets button{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,243,233,.7);background:transparent;border:1px solid rgba(224,196,140,.28);padding:.7rem 1.5rem;cursor:pointer;transition:.3s}
+.onglets button:hover{color:var(--or-clair);border-color:var(--or)}
+.onglets button.actif{background:var(--or);border-color:var(--or);color:#fff}
+.carte-layout{display:grid;grid-template-columns:290px 1fr;gap:3.5rem;max-width:1120px;margin-inline:auto;align-items:start}
+.carte-photo{position:sticky;top:108px}
+.carte-photo .photo-cadre{position:relative;overflow:hidden;border-radius:150px 150px 4px 4px}
+.carte-photo .photo-cadre::after{content:"";position:absolute;inset:12px;border:1px solid rgba(224,196,140,.5);border-radius:140px 140px 2px 2px;pointer-events:none}
+.carte-photo img{width:100%;height:380px;object-fit:cover;transition:opacity .45s ease}
+.carte-photo img.fondu{opacity:0}
+.carte-photo figcaption{font-family:var(--serif);font-style:italic;text-align:center;color:var(--or-clair);font-size:1.05rem;margin-top:1rem}
+.cartes{min-width:0}
+.carte{display:none;grid-template-columns:1fr 1fr;gap:2rem 4rem}
+.carte.actif{display:grid;animation:apparait .55s ease}
+@keyframes apparait{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.plat-head{display:flex;align-items:baseline;gap:.55rem}
+.plat-head h3{font-size:1.28rem;color:#fff;letter-spacing:.02em}
+.plat-head .pts{flex:1;height:0;border-bottom:1px dotted rgba(224,196,140,.45);transform:translateY(-4px)}
+.plat-head .prix{color:var(--or-clair);font-size:.92rem;white-space:nowrap}
+.plat p{font-size:.86rem;color:rgba(248,243,233,.62);font-style:italic;margin-top:.15rem}
+.note-carte{max-width:1040px;margin:3rem auto 0;text-align:center;font-size:.78rem;letter-spacing:.08em;color:rgba(224,196,140,.75)}
+.carte-pied{display:flex;justify-content:center;margin-top:2.4rem}
+
+/* ---------- galerie ---------- */
+.galerie-sec{padding:7rem 0}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:215px;gap:12px}
+.gal figure{position:relative;overflow:hidden;background:var(--creme-2);margin:0}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.gal figure:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;inset:auto 0 0 0;padding:1.6rem 1.2rem .9rem;font-family:var(--serif);font-style:italic;font-size:1rem;color:#fff;background:linear-gradient(transparent,rgba(18,39,28,.78));opacity:0;transform:translateY(8px);transition:.45s}
+.gal figure:hover figcaption{opacity:1;transform:none}
+.g1{grid-column:span 2;grid-row:span 2}
+.g2{grid-row:span 2}
+.g5{grid-column:span 2}
+.g6{grid-column:span 2}
+
+/* ---------- instagram ---------- */
+.insta{background:var(--vert-2);color:var(--creme);padding:5rem 0;text-align:center;position:relative;overflow:hidden}
+.insta::before,.insta::after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(193,154,84,.2);border-radius:50%}
+.insta::before{left:-120px;top:-120px}
+.insta::after{right:-120px;bottom:-120px}
+.insta .enveloppe{position:relative;z-index:2}
+.insta h2{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.5rem 0 1rem}
+.insta p{color:rgba(248,243,233,.72);max-width:52ch;margin:0 auto 2rem}
+
+/* ---------- avis ---------- */
+.avis-sec{background:var(--creme-2);padding:7rem 0}
+.note-globale{display:flex;justify-content:center;align-items:center;gap:1rem;margin-bottom:2.8rem;font-size:.8rem;letter-spacing:.1em;color:var(--gris)}
+.note-globale b{font-family:var(--serif);font-size:1.6rem;color:var(--vert);letter-spacing:0}
+.avis-vedette{max-width:840px;margin:0 auto 1.8rem;background:var(--creme);border:1px solid rgba(197,160,89,.35);border-top:2px solid var(--or);padding:3rem 3.2rem 2.6rem;text-align:center;display:flex;flex-direction:column;gap:1.2rem;align-items:center}
+.avis .guillemet{font-family:var(--serif);font-size:4.6rem;color:var(--or);line-height:.45;height:1.5rem}
+.avis-vedette p{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.65;color:#3f4a3f}
+.avis-secondaires{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;max-width:1040px;margin-inline:auto}
+.avis-secondaires article{background:var(--creme);padding:2.2rem 2rem;border-top:1px solid rgba(197,160,89,.5);display:flex;flex-direction:column;gap:.9rem}
+.avis-secondaires .guillemet{font-size:3rem;height:1rem}
+.avis-secondaires p{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.6;color:#3f4a3f}
+.avis footer{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.avis-vedette footer{margin-top:.4rem}
+.avis-secondaires footer{margin-top:auto}
+.avis footer b{display:block;color:var(--vert);font-size:.82rem;letter-spacing:.1em}
+
+/* ---------- réservation ---------- */
+.resa{background:var(--creme-2);color:var(--creme);padding:7rem 0}
+.resa .titre h2{color:var(--vert)}
+.resa form{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1.6rem;max-width:820px;margin-inline:auto;background:#14281D;border:1px solid rgba(197,160,89,.5);padding:2.8rem 2.8rem 2.4rem;box-shadow:0 30px 60px rgba(20,40,29,.18);transition:border-color .5s ease,box-shadow .5s ease}
+.resa form:hover{border-color:rgba(197,160,89,.75);box-shadow:0 34px 70px rgba(20,40,29,.24)}
+.resa form.secoue{animation:secoue .45s ease}
+@keyframes secoue{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+/* apparition en cascade des champs */
+.resa .champ{position:relative;opacity:0;transform:translateY(18px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*90ms)}
+.resa form.visible .champ{opacity:1;transform:none}
+/* soulignement doré qui se dessine au focus */
+.resa .champ::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.22,.61,.36,1);pointer-events:none;z-index:2}
+.resa .champ:focus-within::after{transform:scaleX(1)}
+.resa label{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(224,196,140,.85);margin-bottom:.35rem;transition:color .35s ease,letter-spacing .35s ease}
+.resa .champ:focus-within label{color:var(--or-clair);letter-spacing:.26em}
+.resa input,.resa select,.resa textarea{width:100%;padding:.65rem .1rem;background:transparent;border:0;border-bottom:1px solid rgba(224,196,140,.35);border-radius:0;color:#fff;font-family:var(--sans);font-size:.98rem;font-weight:300;caret-color:var(--or);transition:border-color .3s,background .3s}
+.resa input:hover,.resa select:hover,.resa textarea:hover{border-bottom-color:rgba(224,196,140,.6)}
+.resa input:focus,.resa select:focus,.resa textarea:focus{outline:none;background:rgba(255,255,255,.04)}
+.resa input::placeholder,.resa textarea::placeholder{color:rgba(248,243,233,.38);transition:color .3s}
+.resa input:focus::placeholder,.resa textarea:focus::placeholder{color:rgba(248,243,233,.55)}
+.resa input[type="date"],.resa input[type="time"]{color-scheme:dark}
+.resa select option{color:#14281D}
+.resa .pleine{grid-column:span 2}
+.resa textarea{min-height:100px;resize:vertical}
+.resa .envoi{grid-column:span 2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.2rem;margin-top:.6rem}
+/* bouton : reflet au survol + retour au clic */
+.resa .btn-or{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s ease,box-shadow .35s ease,background .35s ease,color .35s ease}
+.resa .btn-or::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-180%) skewX(-18deg);transition:transform .65s ease;z-index:1;pointer-events:none}
+.resa .btn-or:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(197,160,89,.35)}
+.resa .btn-or:hover::after{transform:translateX(320%) skewX(-18deg)}
+.resa .btn-or:active{transform:translateY(0) scale(.98)}
+.resa .btn-or.confirme{animation:pulseOr .9s ease}
+@keyframes pulseOr{0%{box-shadow:0 0 0 0 rgba(197,160,89,.55)}100%{box-shadow:0 0 0 18px rgba(197,160,89,0)}}
+.resa .envoi small{font-size:.78rem;color:rgba(248,243,233,.6);letter-spacing:.04em}
+#msg{grid-column:span 2;text-align:center;color:var(--or-clair);font-family:var(--serif);font-style:italic;font-size:1.05rem;min-height:1.4rem}
+#msg.pop{animation:msgIn .5s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- contact ---------- */
+.contact-sec{padding:7rem 0 6rem}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-bottom:3.5rem}
+.contact article{border:1px solid rgba(193,154,84,.3);padding:2.2rem 1.8rem;text-align:center;background:#fff}
+.contact svg{width:26px;height:26px;stroke:var(--or);fill:none;stroke-width:1.3;margin-inline:auto}
+.contact h3{font-size:1.4rem;color:var(--vert);margin:.9rem 0 .6rem}
+.contact p{font-size:.92rem;color:#5c655c;line-height:1.9}
+.contact a{border-bottom:1px solid rgba(193,154,84,.55)}
+.contact a:hover{color:var(--or)}
+.carte-map{width:100%;height:400px;border:1px solid rgba(197,160,89,.4);filter:grayscale(.35) sepia(.22) saturate(.65) contrast(1.03)}
+.carte-actions{display:flex;justify-content:center;margin-top:1.6rem}
+
+/* ---------- footer ---------- */
+footer.pied{background:var(--vert-2);color:rgba(248,243,233,.65);padding:4rem 0 5.5rem;font-size:.85rem}
+.pied-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;padding-bottom:2.6rem;border-bottom:1px solid rgba(224,196,140,.15)}
+.pied .marque b{color:var(--creme)}
+.pied .marque svg{stroke:var(--or)}
+.pied p{margin-top:.9rem;max-width:34ch;line-height:1.8}
+.pied h4{font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--or-clair);margin-bottom:1rem;font-weight:400}
+.pied ul{list-style:none;display:grid;gap:.5rem}
+.pied ul a:hover{color:var(--or-clair)}
+.pied-bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:1.8rem;font-size:.74rem;letter-spacing:.06em;color:rgba(248,243,233,.45)}
+.wa{position:fixed;right:22px;bottom:22px;z-index:110;display:flex;align-items:center;gap:.7rem;background:#128C4B;color:#fff;padding:.8rem 1.1rem;border-radius:60px;box-shadow:0 10px 26px rgba(20,40,29,.28);font-size:.8rem;letter-spacing:.08em;transition:.3s}
+.wa:hover{transform:translateY(-2px);background:#0f7a40;box-shadow:0 14px 30px rgba(20,40,29,.32)}
+.wa svg{width:22px;height:22px;fill:currentColor}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease-out,transform .8s ease-out}
+.reveal.vu{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .menu{gap:1.1rem}
+  .menu a{font-size:.66rem;letter-spacing:.12em}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-txt{padding:3rem 8% 4rem;order:2}
+  .hero-visuel{order:1;height:auto;background:var(--creme);padding:2.4rem 8% 2rem;display:flex;flex-direction:column;align-items:center}
+  .hero-visuel::after{display:none}
+  .hero-visuel .arch{position:relative;inset:auto;width:min(340px,74vw);height:min(420px,52vh);min-height:300px;border-radius:200px 200px 4px 4px;box-shadow:0 30px 60px rgba(28,58,42,.16)}
+  .hero-visuel .arch::after{inset:12px;border-radius:190px 190px 2px 2px}
+  .hero-badge{position:static;transform:none;margin-top:1.1rem;color:var(--gris);text-shadow:none;font-size:.64rem;letter-spacing:.24em}
+  .histoire-in{grid-template-columns:1fr;gap:3rem}
+  .histoire-img img{height:400px}
+  .galerie .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+  .g1,.g5,.g6{grid-column:span 2}
+  .g2{grid-row:span 1}
+  .avis-secondaires{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .pied-in{grid-template-columns:1fr;gap:2rem}
+  .carte-layout{grid-template-columns:1fr;gap:2.2rem}
+  .carte-photo{position:relative;top:auto;max-width:340px;margin-inline:auto;width:100%}
+  .carte-photo img{height:300px}
+  .carte.actif{grid-template-columns:1fr;gap:1.5rem}
+}
+@media(max-width:820px){
+  .menu{position:fixed;inset:0 0 0 auto;width:82%;max-width:340px;background:var(--creme);flex-direction:column;justify-content:center;gap:1.6rem;transform:translateX(100%);transition:transform .4s ease;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+  .menu.ouvert{transform:none}
+  .menu a{font-size:.9rem;letter-spacing:.2em}
+  .burger{display:block}
+  .hero-txt{padding:3rem 7%}
+  .hero-txt h1{font-size:clamp(3rem,13vw,4.4rem)}
+  .chiffres{grid-template-columns:1fr 1fr}
+  .resa form{grid-template-columns:1fr;padding:2rem 1.4rem 1.8rem}
+  .resa .pleine,.resa .envoi,#msg{grid-column:span 1}
+  .avis-vedette{padding:2.4rem 1.6rem 2rem}
+  .carte-photo{max-width:280px}
+  .carte-photo img{height:260px}
+  .histoire-img::before{display:none}
+  .histoire-img .sceau{right:8px;bottom:-18px;width:96px;height:96px}
+  .wa{right:14px;bottom:14px;padding:.9rem;border-radius:50%}
+  .wa span{display:none}
+  .bandeau-in{font-size:.9rem;gap:.3rem 1.1rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.resa .champ{opacity:1;transform:none}.resa .champ::after{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="enveloppe nav-in">
+    <a href="#accueil" class="marque" aria-label="Le Cèdre, accueil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 8 9h2.2L6.5 15h3.2L12 22l2.3-7h3.2L13.8 9H16z"/><path d="M12 22v-4"/></svg>
+      <span><b>Le Cèdre</b><small>Kinshasa</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#histoire">La maison</a></li>
+      <li><a href="#carte">La carte</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#contact">Nous trouver</a></li>
+      <li><a href="tel:+243900222218" class="tel">+243 900 222 218</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <div class="hero-txt">
+    <p class="surtitre">Restaurant &amp; Lounge — Ngaliema, Kinshasa</p>
+    <h1>Le Cèdre</h1>
+    <p class="arabe">سيدر</p>
+    <p class="accroche">Un voyage de saveurs libanaises, où chaque plat raconte une histoire.</p>
+    <div class="hero-actions">
+      <a href="#carte" class="btn btn-or">Découvrir la carte</a>
+      <a href="#resa" class="btn btn-sombre">Réserver une table</a>
+    </div>
+    <div class="hero-infos">
+      <div>Ouvert 7j/7<b>12h — 23h30</b></div>
+      <div>Terrasse &amp; Lounge<b>Jusqu'à 2h</b></div>
+      <div>Adresse<b>Avenue des Écuries</b></div>
+    </div>
+  </div>
+  <div class="hero-visuel">
+    <div class="arch"><img src="images/cocktail.jpg" alt="Cocktail signature et taboulé servis au Cèdre" fetchpriority="high"></div>
+    <p class="hero-badge">Cuisine maison · Cocktails 100 % naturels</p>
+  </div>
+</header>
+
+<div class="bandeau">
+  <div class="enveloppe bandeau-in">
+    <span>Mezzés</span><span>Grillades</span><span>Chawarma</span><span>Cocktails signature</span><span>Terrasse</span>
+  </div>
+</div>
+
+<section class="histoire" id="histoire">
+  <div class="enveloppe histoire-in">
+    <div class="histoire-img reveal">
+      <img src="images/table.jpg" alt="Assortiment de mezzés et plats libanais du Cèdre" loading="lazy">
+      <div class="sceau"><span>Depuis<b>2026</b></span></div>
+    </div>
+    <div class="histoire-txt reveal">
+      <p class="surtitre">La maison</p>
+      <h2>Le Liban, plus près de vous.</h2>
+      <p>Au cœur du <strong>Cercle Libano-Congolais</strong>, sur l'Avenue des Écuries, Le Cèdre ouvre ses portes à Ngaliema. Une adresse pensée comme un salon : boiseries, marbre, laiton et lumière douce, pour les longs dîners plutôt que les repas pressés.</p>
+      <p>Notre cuisine est préparée maison, chaque jour : mezzés généreux, grillades à la braise, chawarma, et des <em>cocktails signature 100 % naturels</em>. Le service, lui, se veut à la hauteur de l'hospitalité libanaise — chaleureux, attentionné, sans chichi.</p>
+      <p>Déjeuner d'affaires, dîner en famille, anniversaire entre amis ou soirée sur la terrasse : il y a toujours une place au Cèdre.</p>
+      <div class="chiffres">
+        <div><b>7j/7</b><small>Ouvert</small></div>
+        <div><b>2h</b><small>Terrasse &amp; lounge</small></div>
+        <div><b>100%</b><small>Fait maison</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="carte-sec" id="carte">
+  <div class="enveloppe">
+    <div class="titre">
+      <p class="surtitre">Savourez</p>
+      <h2>La Carte</h2>
+      <div class="filet"><i></i></div>
+    </div>
+    <div class="onglets" role="tablist">
+      <button class="actif" data-cat="mezzes" role="tab">Mezzés &amp; entrées</button>
+      <button data-cat="grillades" role="tab">Grillades &amp; plats</button>
+      <button data-cat="cocktails" role="tab">Cocktails &amp; boissons</button>
+      <button data-cat="desserts" role="tab">Douceurs</button>
+    </div>
+    <div class="carte-layout">
+      <aside class="carte-photo">
+        <figure style="margin:0">
+          <div class="photo-cadre"><img id="cartePhoto" src="images/taboule.jpg" alt="Taboulé frais aux grenades, servi au Cèdre"></div>
+          <figcaption id="cartePhotoCaption">Le taboulé, comme à Beyrouth</figcaption>
+        </figure>
+      </aside>
+      <div class="cartes">
+        <div class="carte actif" id="mezzes"></div>
+        <div class="carte" id="grillades"></div>
+        <div class="carte" id="cocktails"></div>
+        <div class="carte" id="desserts"></div>
+      </div>
+    </div>
+    <p class="note-carte">Sélection indicative — la carte évolue au fil des saisons et du marché.</p>
+    <div class="carte-pied"><a href="tel:+243900222218" class="btn">Commander par téléphone</a></div>
+  </div>
+</section>
+
+<section class="galerie-sec" id="galerie">
+  <div class="enveloppe">
+    <div class="titre">
+      <p class="surtitre">L'ambiance</p>
+      <h2>La maison en images</h2>
+      <div class="filet"><i></i></div>
+    </div>
+    <div class="gal reveal">
+      <figure class="g1"><img src="images/table.jpg" alt="Table de mezzés libanais" loading="lazy"><figcaption>La table du partage</figcaption></figure>
+      <figure class="g2"><img src="images/cocktail.jpg" alt="Cocktail signature au fruit rouge" loading="lazy"><figcaption>Cocktails 100 % naturels</figcaption></figure>
+      <figure class="g3"><img src="images/taboule.jpg" alt="Taboulé aux grenades" loading="lazy"><figcaption>Taboulé frais</figcaption></figure>
+      <figure class="g4"><img src="images/batata.jpg" alt="Batata harra, pommes de terre épicées" loading="lazy"><figcaption>Batata harra</figcaption></figure>
+      <figure class="g5"><img src="images/convives.jpg" alt="Clients attablés au Cèdre" loading="lazy"><figcaption>Les soirées du Cèdre</figcaption></figure>
+      <figure class="g6"><img src="images/salon.jpg" alt="Salon en cuir vert et marbre" loading="lazy"><figcaption>Le salon</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="insta">
+  <div class="enveloppe">
+    <p class="surtitre">Instagram</p>
+    <h2>@lecedre.kin</h2>
+    <p>Nouveaux plats, cocktails de saison, soirées sur la terrasse : suivez la vie du Cèdre au quotidien.</p>
+    <a href="https://www.instagram.com/lecedre.kin" target="_blank" rel="noopener" class="btn">Voir notre Instagram</a>
+  </div>
+</section>
+
+<section class="avis-sec" id="avis">
+  <div class="enveloppe">
+    <div class="titre">
+      <p class="surtitre">Ils sont venus</p>
+      <h2>Ce qu'on en dit</h2>
+      <div class="filet"><i></i></div>
+    </div>
+    <div class="note-globale">
+      <span>Note moyenne sur Google</span><b>3,8 / 5</b>
+    </div>
+    <div class="avis reveal">
+      <article class="avis-vedette">
+        <span class="guillemet">“</span>
+        <p>Nous étions dix. Nous avons eu l'honneur d'être servis par Rufis : jamais je n'ai été aussi bien accueillie ni aussi bien servie. La cuisine était très bonne, franchement rien à redire.</p>
+        <footer><b>Bénédicte Ekofo</b>Avis Google</footer>
+      </article>
+      <div class="avis-secondaires">
+        <article>
+          <span class="guillemet">“</span>
+          <p>Service rapide, plats délicieux. Le poulet grillé est absolument merveilleux, les cocktails sont 100 % naturels et les desserts sont succulents. J'adore.</p>
+          <footer><b>Jawad Yassine</b>Avis Google</footer>
+        </article>
+        <article>
+          <span class="guillemet">“</span>
+          <p>Une expérience délicieuse, un service exceptionnel. Merci à toute l'équipe pour cet accueil chaleureux : on a été choyés du début à la fin.</p>
+          <footer><b>Ekofo Ketsia</b>Avis Google</footer>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resa" id="resa">
+  <div class="enveloppe">
+    <div class="titre">
+      <p class="surtitre">Votre table vous attend</p>
+      <h2>Réserver</h2>
+      <div class="filet"><i></i></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="champ" style="--i:0"><label for="nom">Nom complet</label><input id="nom" type="text" name="nom" placeholder="Votre nom" required></div>
+      <div class="champ" style="--i:1"><label for="tel">Téléphone</label><input id="tel" type="tel" name="tel" placeholder="+243 000 000 000" required></div>
+      <div class="champ" style="--i:2"><label for="date">Date</label><input id="date" type="date" name="date" required></div>
+      <div class="champ" style="--i:3"><label for="heure">Heure</label><input id="heure" type="time" name="heure" min="12:00" max="23:30" value="20:00" required></div>
+      <div class="champ" style="--i:4"><label for="pers">Personnes</label>
+        <select id="pers" name="pers" required>
+          <option value="">Choisir…</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option><option>Plus de 8</option>
+        </select>
+      </div>
+      <div class="champ" style="--i:5"><label for="occasion">Occasion</label>
+        <select id="occasion" name="occasion">
+          <option>Repas</option><option>Anniversaire</option><option>Dîner d'affaires</option>
+          <option>Dîner romantique</option><option>Groupe / événement</option>
+        </select>
+      </div>
+      <div class="pleine champ" style="--i:6"><label for="note">Une demande particulière ?</label><textarea id="note" name="note" placeholder="Table en terrasse, allergie, gâteau d'anniversaire…"></textarea></div>
+      <div class="envoi">
+        <button type="submit" class="btn btn-or">Envoyer sur WhatsApp</button>
+        <small>ou appelez-nous au <a href="tel:+243900222218" style="color:var(--or-clair)">+243 900 222 218</a></small>
+      </div>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="enveloppe">
+    <div class="titre">
+      <p class="surtitre">Venez nous voir</p>
+      <h2>Nous trouver</h2>
+      <div class="filet"><i></i></div>
+    </div>
+    <div class="contact reveal">
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <h3>Adresse</h3>
+        <p>Cercle Libano-Congolais<br>Avenue des Écuries, Joli Parc<br>derrière l'église Jean XXIII<br>Lukunga, Ngaliema — Kinshasa</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        <h3>Horaires</h3>
+        <p>Tous les jours<br>Restaurant : 12h — 23h30<br>Terrasse &amp; lounge : jusqu'à 2h</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4l2 5-2.5 1.5a12 12 0 0 0 5 5L14 14l5 2v4h-2C9.8 20 4 14.2 4 7z"/></svg>
+        <h3>Contact</h3>
+        <p><a href="tel:+243900222218">+243 900 222 218</a><br><a href="tel:+243900222217">+243 900 222 217</a><br><a href="https://www.instagram.com/lecedre.kin" target="_blank" rel="noopener">@lecedre.kin</a><br><small>Sur place · À emporter · Espèces &amp; carte</small></p>
+      </article>
+    </div>
+    <iframe class="carte-map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=Le%20C%C3%A8dre%2C%20Avenue%20des%20%C3%89curies%2C%20Cercle%20Libano-Congolais%2C%20Ngaliema%2C%20Kinshasa&z=16&output=embed"
+      title="Carte — Le Cèdre, Avenue des Écuries, Ngaliema, Kinshasa"></iframe>
+    <div class="carte-actions">
+      <a class="btn btn-sombre" href="https://www.google.com/maps/dir/?api=1&amp;destination=Le%20C%C3%A8dre%2C%20Avenue%20des%20%C3%89curies%2C%20Ngaliema%2C%20Kinshasa" target="_blank" rel="noopener">Itinéraire vers Le Cèdre</a>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="enveloppe">
+    <div class="pied-in">
+      <div>
+        <a href="#accueil" class="marque">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 8 9h2.2L6.5 15h3.2L12 22l2.3-7h3.2L13.8 9H16z"/><path d="M12 22v-4"/></svg>
+          <span><b>Le Cèdre</b><small>Kinshasa</small></span>
+        </a>
+        <p>Restaurant &amp; lounge libanais au sein du Cercle Libano-Congolais, Ngaliema. Mezzés, grillades et cocktails signature, préparés maison.</p>
+      </div>
+      <div>
+        <h4>La maison</h4>
+        <ul>
+          <li><a href="#histoire">Notre histoire</a></li>
+          <li><a href="#carte">La carte</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#resa">Réserver</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <ul>
+          <li><a href="tel:+243900222218">+243 900 222 218</a></li>
+          <li><a href="tel:+243900222217">+243 900 222 217</a></li>
+          <li><a href="https://www.instagram.com/lecedre.kin" target="_blank" rel="noopener">Instagram @lecedre.kin</a></li>
+          <li>Avenue des Écuries, Ngaliema</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© <span id="annee"></span> Le Cèdre Kinshasa — Tous droits réservés</span>
+      <span>Site de démonstration — visuels appartenant au restaurant</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/243900222218" target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.7c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1 0 1.3.9 2.5 1 2.7.1.2 1.8 3 4.5 4 1.6.6 2.3.6 3.1.5.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0 0-.2-.1-.4-.2z"/></svg>
+  <span>Réserver sur WhatsApp</span>
+</a>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Le Cèdre",
+  "description":"Restaurant & lounge libanais à Ngaliema, Kinshasa. Mezzés, grillades et cocktails signature préparés maison.",
+  "servesCuisine":["Libanaise","Moyen-Orient"],
+  "priceRange":"$$",
+  "telephone":"+243900222218",
+  "sameAs":["https://www.instagram.com/lecedre.kin"],
+  "address":{"@type":"PostalAddress","streetAddress":"Avenue des Écuries, Cercle Libano-Congolais","addressLocality":"Kinshasa","addressRegion":"Ngaliema","addressCountry":"CD"},
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"23:30"}],
+  "acceptsReservations":"https://wa.me/243900222218"
+}
+</script>
+
+<script>
+/* ---------- configuration ---------- */
+const WHATSAPP = "243900222218";
+
+/* ---------- carte ---------- */
+const carte = {
+  mezzes:[
+    ["Mezzés du Cèdre","Le grand assortiment à partager, houmous, moutabal, taboulé, falafels","à partir de 25 $"],
+    ["Houmous","Pois chiches, tahini, citron, huile d'olive","8 $"],
+    ["Moutabal","Caviar d'aubergine fumée au tahini","8 $"],
+    ["Taboulé","Persil, menthe, tomate, grenade, boulgour","9 $"],
+    ["Fattouch","Salade croquante, pain grillé, sumac","9 $"],
+    ["Falafels","Croquettes de fèves et pois chiches, sauce tarator","8 $"],
+    ["Kebbé","Boulgour farci à la viande et aux pignons","10 $"],
+    ["Feuilles de vigne","Farcies au riz et aux herbes","9 $"],
+    ["Rkakat","Cigares feuilletés au fromage","8 $"],
+    ["Batata harra","Pommes de terre épicées, ail et coriandre","7 $"]
+  ],
+  grillades:[
+    ["Chich taouk","Brochettes de poulet marinées, ail et citron","18 $"],
+    ["Kafta","Viande hachée aux herbes et oignons","18 $"],
+    ["Lahm méchoui","Brochettes d'agneau tendre","24 $"],
+    ["Mixed grill","Assortiment du chef, pour deux","45 $"],
+    ["Chawarma","Bœuf ou poulet, frites, sauce toum","16 $"],
+    ["Poulet à la braise","Poulet entier grillé, sauce à l'ail","22 $"],
+    ["Poisson du jour","Grillé, sauce tahini et riz épicé","26 $"],
+    ["Plats du Cèdre","Pâtes, viandes et spécialités de la maison","selon le marché"]
+  ],
+  cocktails:[
+    ["Cocktail signature","Fruits frais mixés, 100 % naturel","8 $"],
+    ["Mojito du Cèdre","Menthe fraîche, citron vert, sirop maison","8 $"],
+    ["Citronnade à la menthe","Pressée minute","5 $"],
+    ["Jallab","Raisin, dattes, pignons","5 $"],
+    ["Ayran","Yaourt frais salé","4 $"],
+    ["Café libanais","À la cardamome","4 $"],
+    ["Thé à la menthe","Servi en théière","4 $"],
+    ["Vins & spiritueux","Sélection libanaise et internationale","carte dédiée"]
+  ],
+  desserts:[
+    ["Baklava","Feuilleté aux pistaches, sirop de fleur d'oranger","7 $"],
+    ["Knefeh","Fromage fondant, semoule, sirop","8 $"],
+    ["Mouhalabieh","Crème de lait à l'eau de rose","6 $"],
+    ["Assortiment oriental","Sélection de pâtisseries maison","12 $"]
+  ]
+};
+
+for (const cat in carte){
+  document.getElementById(cat).innerHTML = carte[cat].map(([nom,desc,prix]) => `
+    <div class="plat">
+      <div class="plat-head"><h3>${nom}</h3><span class="pts"></span><span class="prix">${prix}</span></div>
+      <p>${desc}</p>
+    </div>`).join("");
+}
+
+const photosCarte = {
+  mezzes:    { src:"images/taboule.jpg",  alt:"Taboulé frais aux grenades, servi au Cèdre",        legende:"Le taboulé, comme à Beyrouth" },
+  grillades: { src:"images/table.jpg",    alt:"Grillades et plats libanais à partager au Cèdre",   legende:"La table généreuse du Cèdre" },
+  cocktails: { src:"images/cocktail.jpg", alt:"Cocktail signature aux fruits frais",                legende:"Nos cocktails, 100 % naturels" },
+  desserts:  { src:"images/convives.jpg", alt:"Convives attablés au Cèdre, le soir",                legende:"Finir en douceur, en bonne compagnie" }
+};
+const imgCarte = document.getElementById("cartePhoto");
+const legendeCarte = document.getElementById("cartePhotoCaption");
+function changerPhoto(cat){
+  const p = photosCarte[cat]; if (!p || !imgCarte) return;
+  if (imgCarte.getAttribute("src") === p.src) return;
+  imgCarte.classList.add("fondu");
+  const suivante = new Image();
+  suivante.onload = () => {
+    imgCarte.src = p.src; imgCarte.alt = p.alt;
+    if (legendeCarte) legendeCarte.textContent = p.legende;
+    imgCarte.classList.remove("fondu");
+  };
+  suivante.onerror = () => imgCarte.classList.remove("fondu");
+  suivante.src = p.src;
+}
+
+document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".onglets button, .carte").forEach(el => el.classList.remove("actif"));
+  b.classList.add("actif");
+  document.getElementById(b.dataset.cat).classList.add("actif");
+  changerPhoto(b.dataset.cat);
+}));
+
+/* ---------- navigation ---------- */
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+const fermer = () => { menu.classList.remove("ouvert"); burger.classList.remove("ouvert"); burger.setAttribute("aria-expanded","false"); };
+burger.addEventListener("click", () => {
+  const ouvert = menu.classList.toggle("ouvert");
+  burger.classList.toggle("ouvert", ouvert);
+  burger.setAttribute("aria-expanded", String(ouvert));
+});
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", fermer));
+
+/* ---------- apparitions ---------- */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add("vu"); obs.unobserve(e.target); } });
+}, { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+/* apparition en cascade des champs du formulaire */
+const formResa = document.getElementById("form");
+if (formResa){
+  const obsForm = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting){ formResa.classList.add("visible"); obsForm.disconnect(); }
+  }), { threshold: .2 });
+  obsForm.observe(formResa);
+}
+
+/* ---------- formulaire ---------- */
+const champDate = document.getElementById("date");
+const demain = new Date(); demain.setDate(demain.getDate() + 1);
+champDate.min = demain.toISOString().split("T")[0];
+document.getElementById("annee").textContent = new Date().getFullYear();
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const msg = document.getElementById("msg");
+  const bouton = e.target.querySelector(".btn-or");
+  const afficherMsg = texte => {
+    msg.textContent = texte;
+    msg.classList.remove("pop"); void msg.offsetWidth; msg.classList.add("pop");
+  };
+  if (!f.nom || !f.tel || !f.date || !f.heure || !f.pers){
+    afficherMsg("Merci de renseigner votre nom, votre téléphone, la date, l'heure et le nombre de personnes.");
+    e.target.classList.remove("secoue"); void e.target.offsetWidth; e.target.classList.add("secoue");
+    const manquant = e.target.querySelector(":invalid");
+    if (manquant) manquant.focus({ preventScroll: true });
+    return;
+  }
+  const texte = `Bonjour Le Cèdre, je souhaite réserver une table :
+👤 ${f.nom}
+📞 ${f.tel}
+📅 ${f.date} à ${f.heure}
+👥 ${f.pers} personne(s)
+🎉 ${f.occasion}
+📝 ${f.note || "—"}`;
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`, "_blank");
+  afficherMsg("Merci ! Votre demande s'ouvre dans WhatsApp — il ne reste qu'à l'envoyer.");
+  if (bouton){
+    const avant = bouton.textContent;
+    bouton.classList.remove("confirme"); void bouton.offsetWidth; bouton.classList.add("confirme");
+    bouton.textContent = "Ouverture de WhatsApp…";
+    setTimeout(() => { bouton.textContent = avant; bouton.classList.remove("confirme"); }, 1800);
+  }
+  e.target.reset();
+});
+</script>
+</body>
+</html>
